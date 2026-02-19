@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Comparator v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Print Comparator v2</h1>
+    <p class="subtitle">Computer-vision print comparison with auto & manual alignment</p>
+  </header>
+
+  <main>
+    <section class="controls card">
+      <div class="mode-toggle">
+        <label class="radio-label">
+          <input type="radio" name="mode" value="auto" checked> Auto alignment
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="mode" value="manual"> Manual alignment (click points)
+        </label>
+      </div>
+
+      <div class="preview-row" id="preview-row">
+        <div class="preview-cell">
+          <label for="base-input">Base image</label>
+          <div class="preview-box" id="base-preview">
+            <span class="preview-placeholder">Select an image</span>
+            <img id="base-preview-img" alt="" style="display:none">
+          </div>
+          <input type="file" id="base-input" accept=".jpg,.jpeg,.png,.tif,.tiff">
+        </div>
+        <div class="preview-cell">
+          <label for="target-input">Target image</label>
+          <div class="preview-box" id="target-preview">
+            <span class="preview-placeholder">Select an image</span>
+            <img id="target-preview-img" alt="" style="display:none">
+          </div>
+          <input type="file" id="target-input" accept=".jpg,.jpeg,.png,.tif,.tiff">
+        </div>
+      </div>
+
+      <div class="examples-row">
+        <button type="button" id="try-sample-btn">Try a sample</button>
+        <span id="sample-label" class="sample-label"></span>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="align-auto-btn" class="btn-primary">Align (auto)</button>
+        <button type="button" id="align-manual-btn" class="btn-primary" disabled>Align (manual)</button>
+        <button type="button" id="reset-points-btn" class="btn-secondary" style="display:none">Reset points</button>
+      </div>
+
+      <div id="manual-instructions" class="instructions" style="display:none">
+        <p><strong>Alternating clicks:</strong> Click a point on base, then the same point on target. Add as many pairs as you like (minimum 4 for alignment).</p>
+        <p id="point-status">Next: click on base — Points: 0 pairs</p>
+      </div>
+    </section>
+
+    <section class="images-section card" id="click-section" style="display:none">
+      <h3>Click corresponding points</h3>
+      <div class="zoom-controls-row">
+        <span>Zoom:</span>
+        <button type="button" id="zoom-out-btn" class="zoom-btn">−</button>
+        <input type="range" id="zoom-slider" min="50" max="800" value="100" step="25">
+        <button type="button" id="zoom-in-btn" class="zoom-btn">+</button>
+        <span id="zoom-value">100%</span>
+      </div>
+      <div class="click-pair">
+        <div class="click-container">
+          <span class="label">Base</span>
+          <div class="zoom-viewport" id="base-viewport">
+            <div class="img-wrapper" id="base-click-wrapper">
+              <img id="base-click-img" alt="Base" draggable="false">
+            </div>
+          </div>
+        </div>
+        <div class="click-container">
+          <span class="label">Target</span>
+          <div class="zoom-viewport" id="target-viewport">
+            <div class="img-wrapper" id="target-click-wrapper">
+              <img id="target-click-img" alt="Target" draggable="false">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results card" id="results-section" style="display:none">
+      <h3>Results</h3>
+      <div class="results-grid">
+        <div class="result-cell">
+          <img id="result-base" alt="Base">
+          <span>Base</span>
+        </div>
+        <div class="result-cell">
+          <img id="result-target" alt="Target">
+          <span>Target</span>
+        </div>
+        <div class="result-cell">
+          <img id="result-overlay" alt="Color overlay">
+          <span>Color overlay</span>
+        </div>
+        <div class="result-cell">
+          <img id="result-tonal" alt="Tonal diff">
+          <span>Tonal difference</span>
+        </div>
+        <div class="result-cell">
+          <img id="result-mask" alt="Mask">
+          <span>Binary mask</span>
+        </div>
+        <div class="result-cell">
+          <img id="result-tonal-overlay" alt="Tonal overlay">
+          <span>Tonal overlay</span>
+        </div>
+      </div>
+      <button type="button" id="download-btn" class="btn-primary">Download comparison (PNG)</button>
+    </section>
+
+    <div id="status" class="status"></div>
+    <div id="error" class="error" style="display:none"></div>
+  </main>
+
+  <script src="/static/js/alignment.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
